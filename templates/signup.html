@@ -1,7 +1,7 @@
 {% extends 'base.html' %} {% block content %}
 
 <div
-  class="w3-padding w3-container w3-margin-top w3-blue w3-card-4 w3-round-large w3-animate-top"
+  class="w3-padding w3-container w3-margin-top w3-blue w3-card-4 w3-round-large"
   style="width: 30%; margin: auto"
 >
   <h3 class="w3-padding w3-text-bold">Sign up</h3>
@@ -11,13 +11,12 @@
     messages %} {% for category, message in messages %}
     <span
       id='flash-message'
-      class="w3-{{ category }} w3-padding w3-animate-fade"
+      class="w3-{{ category }} w3-padding w3-animate-opacity w3-round"
       style="
         font-size: smaller;
         width: 100%;
         margin: auto;
         display: block;
-        opacity: 0;
       "
       >{{ message }}</span
     >

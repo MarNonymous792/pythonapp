@@ -1,48 +1,164 @@
 {% extends 'base.html' %} {% block content %}
 
-<fieldset style="width: 30%; margin:auto; margin-top: 16px;">
-    <legend><b>ADD STUDENT</b></legend>
-    <form action="/add" method="POST">
-        <p>
-            <label>IDNO</label>
-            <input type="text" name="idno" id="idno" class="w3-input w3-border " required/>
-        </p>
-        <p>
-            <label>LASTNAME</label>
-            <input type="text" name="last_name" id="last_name" class="w3-input w3-border" required />
-        </p>
-        <p>
-            <label>FIRSTNAME</label>
-            <input type="text" name="first_name" id="first_name" class="w3-input w3-border"  required/>
-        </p>
-        <p>
-            <label>COURSE</label>
-            <select name="course" id="course" class="w3-select w3-border">
-                <option value="" disabled selected ">
-                      Choose your option
+<div class="w3-row" style="display: flex; flex-direction: row; gap:16">
+    <fieldset class="w3-padding w3-card-4 w3-half">
+        <legend><b>ADD STUDENT</b></legend>
+        <form onsubmit="take_picture()">
+            <center>
+                <div id="mywebcam" style="width:240px;height: 240px;border: 1px solid black;padding: 0px;"></div>
+            </center>
+            <p>
+                <label>IDNO</label>
+                <input type="text" name="idno" id="idno" class="w3-input w3-border " required />
+            </p>
+            <p>
+                <label>LASTNAME</label>
+                <input type="text" name="lastname" id="lastname" class="w3-input w3-border" required />
+            </p>
+            <p>
+                <label>FIRSTNAME</label>
+                <input type="text" name="firstname" id="firstname" class="w3-input w3-border" required />
+            </p>
+            <p>
+                <label>COURSE</label>
+                <select name="course" id="course" class="w3-select w3-border">
+                    <option value="bsit">INFORMATION TECH.</option>
+                    <option value="bscs">COMPUTER SCIENCE</option>
+                    <option value="dait">APPLIED TECH.</option>
+                </select>
+            </p>
+            <p>
+                <label>LEVEL</label>
+                <select name="level" id="level" class="w3-select w3-border">
+                    <option value="" disabled selected">
+                        Choose your option
                     </option>
-                    <option value=" BSIT">BSIT</option>
-                <option value="BSCS">BSCS</option>
-            </select>
-        </p>
-        <p>
-            <label>LEVEL</label>
-            <select name="level" id="level" class="w3-select w3-border">
-                <option value="" disabled selected">
-                    Choose your option
-                </option>
-                <option value="1" >1</option>
-                <option value="2" >2</option>
-                <option value="3" >3</option>
-                <option value="4" >4</option>
-            </select>
-        </p>
-        <p class="w3-right">
-            <input type="submit" value="SAVE" class="w3-blue w3-button" />
-            <a class="w3-red w3-button" href="/main">CANCEL</a>
-        </p>
-    </form>
-</fieldset>
+                    <option value="1">FIRST YEAR</option>
+                    <option value="2">SECOND YEAR</option>
+                    <option value="3">THIRD YEAR</option>
+                    <option value="4">FOURTH YEAR</option>
+                </select>
+            </p>
+            <p class="w3-right">
+                <input type="submit" value="SNAP" class="w3-blue w3-button" />
+                <a class="w3-red w3-button" href="/main">CANCEL</a>
+            </p>
+        </form>
+    </fieldset>
+
+    <div class="w3-half w3-card-4 w3-padding">
+        <center>
+            <div id="mypicture" style="width:240px;height: 240px;border: 1px solid black;padding: 0px;"></div>
+        </center>
+
+        <table class="w3-table-all">
+            <tr>
+                <td>ID</td>
+                <td>
+                    <div id="myidno"></div>
+                </td>
+            </tr>
+            <tr>
+                <td>Last Name</td>
+                <td>
+                    <div id="mylastname"></div>
+                </td>
+            </tr>
+            <tr>
+                <td>First Name</td>
+                <td>
+                    <div id="myfirstname"></div>
+                </td>
+            </tr>
+            <tr>
+                <td>Course</td>
+                <td>
+                    <div id="mycourse"></div>
+                </td>
+            </tr>
+            <tr>
+                <td>Level</td>
+                <td>
+                    <div id="mylevel"></div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <center>
+                        <div id="qrcode" ></div>
+                    </center> 
+                </td>
+            </tr>
+
+        </table>
+        <center><a class="w3-button w3-blue w3-margin-top " id="save">SAVE</a></center>
+    </div>
+</div>
+
+<script src="{{url_for('static',filename='js/webcam.min.js')}}"></script>
+<script src="{{url_for('static',filename='js/qrcode.min.js')}}"></script>
+
+<script>
+    Webcam.set({
+        width: 320,
+        height: 240,
+        dest_witdh: 320,
+        dest_height: 240,
+        crop_width: 240,
+        crop_height: 240,
+        image_format: 'jpeg',
+        image_quality: 90,
+        fps: 30
+    });
+
+    Webcam.attach('#mywebcam');
+
+
+
+    const take_picture = () => {
+        let idno = document.getElementById('idno').value.trim();
+        let lastname = document.getElementById('lastname').value.trim();
+        let firstname = document.getElementById('firstname').value.trim();
+        let course  = document.getElementById('course').value.trim();
+        let level = document.getElementById('level').value.trim();
+
+        Webcam.snap((data_uri) => {
+            document.getElementById('mypicture').innerHTML = `<img id='imgprev' src='${data_uri}'>`;
+
+        });
+        document.getElementById('myidno').innerHTML = idno;
+        document.getElementById('mylastname').innerHTML = lastname;
+        document.getElementById('myfirstname').innerHTML = firstname;
+        document.getElementById('mycourse').innerHTML = course
+        document.getElementById('mylevel').innerHTML = level
+        new QRCode( document.getElementById('qrcode'),idno);
+
+
+        event.preventDefault();
+    }
+
+    const saveData = document.getElementById('save');
+
+    saveData.addEventListener('click', () => {
+        var img = document.getElementById('imgprev');
+        var idno = document.getElementById('myidno');
+        var lastname = document.getElementById('mylastname');
+        var firstname = document.getElementById('myfirstname');
+        var course = document.getElementById('mycourse');
+        var level = document.getElementById('mylevel');
+
+        let href = "/add?idno=" + idno.innerText + "&lastname=" + lastname.innerText + "&firstname=" + firstname.innerText + "&course=" + course.innerText + "&level=" + level.innerText;
+
+        Webcam.upload(img.src, href, (code, text) => {
+            alert("New Student Added");
+
+        });
+        
+        window.location.href = "/"
+
+    });  
+
+</script>
 
 {% endblock %} {%block logout %}
 <a href="/logout" class="w3-btn w3-padding w3-round w3-bar-item w3-right">Logout</a>

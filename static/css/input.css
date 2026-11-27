@@ -1764,3 +1764,8 @@ a {
 .w3-hover-border-pale-blue:hover {
   border-color: #e7ffff !important;
 }
+
+/* #qrcode {
+  height: 160px;
+  width: 160px;
+} */

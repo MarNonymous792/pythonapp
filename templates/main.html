@@ -2,20 +2,17 @@
 get_flashed_messages(with_categories=true) %} {% if messages %} {% for category,
 message in messages %}
 <span
-  class="w3-{{ category }} w3-padding w3-animate-fade w3-margin-top"
+  class="w3-{{ category }} w3-padding w3-animate-opacity w3-margin-top w3-round"
   style="
     font-size: smaller;
     width: 100%;
     margin: auto;
     display: block;
-    opacity: 0;
-  "
-  >{{ message }}</span
+  ">{{ message }}</span
 >
 {% endfor %} {% endif %} {% endwith %}
 
-<div class="w3-flex">
-  <fieldset style="width: 30%; margin: auto; margin-top: 16px">
+  <!-- <fieldset style="width: 30%; margin: auto; margin-top: 16px">
     <legend><b>ADD STUDENT</b></legend>
     <form action="/add" method="POST">
       <p>
@@ -51,19 +48,18 @@ message in messages %}
       <p>
         <label>COURSE</label>
         <select name="course" id="course" class="w3-select w3-border">
-          <option value="" disabled selected>Choose your option</option>
-          <option value=" BSIT">BSIT</option>
-          <option value="BSCS">BSCS</option>
+          <option value="bsit">INFORMATION TECH.</>
+          <option value=" bscs">COMSPUTER SCIENCE</option>
+          <option value="dait">APPLIED TECH.</option>
         </select>
       </p>
       <p>
         <label>LEVEL</label>
         <select name="level" id="level" class="w3-select w3-border">
-          <option value="" disabled selected>Choose your option</option>
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
+          <option value="1">FIRST YEAR</option>
+          <option value="2">SECOND YEAR</option>
+          <option value="3">THIRD YEAR</option>
+          <option value="4">FOURTH YEAR</option>
         </select>
       </p>
       <p class="w3-right">
@@ -71,11 +67,12 @@ message in messages %}
         <input type="reset" value="CANCEL" class="w3-red w3-button" />
       </p>
     </form>
-  </fieldset>
+  </fieldset> -->
+
+<a href="/addstudent" class="w3-button w3-blue w3-round w3-margin">&plus; ADD</a>
 
   <table
-    class="w3-container w3-table w3-padding w3-margin-top w3-bordered w3-card-4"
-    style="width: 50%; margin: auto"
+    class="w3-container w3-table-all w3-padding w3-card-4"
   >
     <tr class="w3-indigo">
       <th>ID No</th>
@@ -87,27 +84,110 @@ message in messages %}
     </tr>
     {%for student in students%}
     <tr>
-      <td>{{ student[1] }}</td>
-      <td>{{ student[3] }}</td>
-      <td>{{ student[2] }}</td>
-      <td>{{ student[4] }}</td>
-      <td>{{ student[5] }}</td>
+      <td>{{ student['idno'] }}</td>
+      <td>{{ student['lastname'].upper() }}</td>
+      <td>{{ student['firstname'].upper() }}</td>
+      <td>{{ student['course'].upper() }}</td>
+      <td>{{ student['level'] }}</td>
       <td class="w3-center">
         <a href="/delete?idno={{student[1]}}" class="w3-button w3-red w3-round"
           >&times;</a
         >
-        <a
-          href="/updatestudent?idno={{student[1]}}"
-          class="w3-button w3-indigo w3-round"
-          >&#9998;</a
-        >
+        <button onclick="viewstudent('{{student ['idno']}}','{{ student['lastname'] }}','{{ student['firstname'] }}','{{ student['course'] }}','{{ student['level'] }}','{{student['img']}}')" class="w3-button w3-indigo w3-round">&#9998;</button>
       </td>
     </tr>
     {% endfor %}
+
+<!-- Modal -->
+    <div class="w3-modal" id="studentmodal">
+      <div class="w3-modal-content w3-animate-top">
+        <div class="w3-container  w3-teal">
+          <h3>STUDENT</h3>
+          <span class="w3-display-topright w3-btn" onclick="modalcontrol('studentmodal','none')">&times;</span>
+        </div>
+        <div class="w3-container">
+          <div style="display: flex; flex-direction: row; justify-content:center;gap:50px;padding-top: 10px;">
+            <img src="" id="img" class="w3-image w3-card-4" style="width: 150;height: 150;">
+          </div>
+           <form action="/update" method="POST">
+             <p>
+                  <label>IDNO</label>
+                  <input type="number" name="idno" id="idno" class="w3-input w3-border " required />
+              </p>
+              <p>
+                  <label>LASTNAME</label>
+                  <input type="text" name="lastname" id="lastname" class="w3-input w3-border" required />
+              </p>
+              <p>
+                  <label>FIRSTNAME</label>
+                  <input type="text" name="firstname" id="firstname" class="w3-input w3-border" required />
+              </p>
+              <p>
+                  <label>COURSE</label>
+                  <select name="course" id="course" class="w3-select w3-border">
+                      <option value="bsit">INFORMATION TECH.</option>
+                      <option value="bscs">COMPUTER SCIENCE</option>
+                      <option value="dait">APPLIED TECH.</option>
+                  </select>
+              </p>
+              <p>
+                  <label>LEVEL</label>
+                  <select name="level" id="level" class="w3-select w3-border">
+                      <option value="" disabled selected">
+                          Choose your option
+                      </option>
+                      <option value="1">FIRST YEAR</option>
+                      <option value="2">SECOND YEAR</option>
+                      <option value="3">THIRD YEAR</option>
+                      <option value="4">FOURTH YEAR</option>
+                  </select>
+              </p>
+              
+              <p>
+                <center>
+                  <button type="submit" class="w3-button w3-green w3-center w3-margin-bottom">
+                    SAVE
+                  </button>
+                </center>
+              </p>
+              <p>
+                <center>
+                  <div id="qrcode"></div>
+                </center>
+              </p>
+           </form>
+        </div>
+      </div>
+    </div>
+<!-- end Modal -->
   </table>
 </div>
+<script src="{{url_for('static',filename='js/qrcode.min.js')}}"></script>
 
-<script></script>
+    <script>
+      var qrcode = new QRCode(document.getElementById('qrcode'),{
+          text: "",
+        });
+
+      const imgURL = "{{url_for('static', filename='img/placeholder.png')}}"
+      function modalcontrol(modal,control){
+        document.getElementById(modal).style.display = control;
+      }
+
+      function viewstudent(idno,lastname,firstname,course,level,img){
+        modalcontrol('studentmodal','block');
+        document.getElementById('idno').value=idno;
+        document.getElementById('lastname').value=lastname;
+        document.getElementById('firstname').value=firstname;
+        document.getElementById('course').value=course;
+        document.getElementById('level').value=level;
+        document.getElementById('img').src = img;
+
+        qrcode.clear();
+        qrcode.makeCode(idno)
+      }
+    </script>
+
 
 {% endblock %} {%block logout %}
 <a href=" /logout" class="w3-btn w3-padding w3-round w3-bar-item w3-right"

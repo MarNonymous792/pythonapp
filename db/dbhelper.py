@@ -1,4 +1,4 @@
-from sqlite3 import connect,Connection, Cursor
+from sqlite3 import connect,Connection, Cursor,Row
 
 db:str = "db/school.db"
 
@@ -10,6 +10,7 @@ def get(sql:str,vals:list)->list:
     
     try:
         conn = connect(db)
+        conn.row_factory = Row
         cursor = conn.cursor()
         
         cursor.execute(sql,vals)
@@ -35,6 +36,7 @@ def post(sql:str,vals:list)->bool:
         conn.commit()
         
     except Exception as e:
+        conn.rollback()
         print(f'Connection Error: {e}')
     finally:
         cursor.close()
