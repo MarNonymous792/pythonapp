@@ -2,7 +2,7 @@ import sys
 sys.path.insert(0,'db/')
 from dbhelper import getAll,getRecord,deleteRecord,addRecord,updateRecord
 from bcrypt import gensalt,checkpw,hashpw
-import re
+# import re
 from flask import Flask, Response, render_template,redirect,session,request,flash,url_for
 
 
@@ -92,6 +92,21 @@ def addstudent():
         return redirect('index')
     
     return render_template("add.html")
+
+@app.route("/checker")
+def checker():
+    if 'email' not in session:
+        return redirect('index')
+    
+    return render_template("checker.html")
+
+@app.route('/checkstudent')
+def checkstudent():
+    idno = request.args.get('idno')
+    students:list = getRecord('students',idno=idno)
+    print(students)
+    return render_template('checker.html',students=students)
+
 
 @app.route('/update', methods=['POST'])
 def update():

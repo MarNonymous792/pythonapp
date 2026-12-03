@@ -1,0 +1,72 @@
+{% extends 'base.html' %} {% block content %} {% with messages =
+get_flashed_messages(with_categories=true) %} {% if messages %} {% for category,
+message in messages %}
+<span class="w3-{{ category }} w3-padding w3-animate-opacity w3-margin-top w3-round" style="
+    font-size: smaller;
+    width: 100%;
+    margin: auto;
+    display: block;
+  ">{{ message }}</span>
+{% endfor %} {% endif %} {% endwith %}
+
+
+<a href="/main" class="w3-button w3-blue w3-round w3-margin w3-right">&leftarrow; BACK </a>
+
+<div class="w3-row">
+    <div class="w3-half w3-container w3-padding" id="reader">
+
+    </div>
+    {% for student in students%}
+    <div style="display: flex;flex-direction: column; align-items: center; margin-bottom: 10px;gap: 10px;" class=" w3-half">
+            <img src="{{student['img']}}" alt="" class="w3-img w3-border w3-center" style="width: 250px; height: 250px;display: block;">
+            <table class="w3-container w3-table-all w3-padding ">
+
+        
+        
+        <tr>
+            <td><b>IDNO</b></td>
+            <td><span id='idno'>{{ student['idno']}}</span></td>
+        </tr>
+        <tr>
+            <td><b>LAST NAME</b></td>
+            <td><span id='lastname'>{{ student['lastname']}}</span></td>
+        </tr>
+        <tr>
+            <td><b>FIRST NAME</b></td>
+            <td><span id='firstname'>{{ student['firstname']}}</span></td>
+        </tr>
+        <tr>
+            <td><b>COURSE</b></td>
+            <td><span id='course'>{{ student['course']}}</span></td>
+        </tr>
+        <tr>
+            <td><b>LEVEL</b></td>
+            <td><span id='level'>{{ student['level']}}</span></td>
+        </tr>
+
+        {% endfor %}
+
+
+    </table>
+        </div>
+    
+</div>
+
+<script src="{{url_for('static',filename='js/html5-qrcode.min.js')}}"></script>
+
+<script>
+
+    function onScanSuccess(decodedText, decodedResult) {
+        location.href = '/checkstudent?idno='+decodedText;
+    }
+
+    const scanner = new Html5QrcodeScanner(
+        "reader", { fps: 10, qrbox: 250 });
+
+    scanner.render(onScanSuccess)
+</script>
+
+
+{% endblock %} {%block logout %}
+<a href=" /logout" class="w3-btn w3-padding w3-round w3-bar-item w3-right">Logout</a>
+{%endblock%}

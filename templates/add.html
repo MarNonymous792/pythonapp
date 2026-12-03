@@ -133,7 +133,6 @@
         document.getElementById('mylevel').innerHTML = level
         new QRCode( document.getElementById('qrcode'),idno);
 
-
         event.preventDefault();
     }
 
@@ -151,10 +150,10 @@
 
         Webcam.upload(img.src, href, (code, text) => {
             alert("New Student Added");
-
+            window.location.href = "/";
         });
         
-        window.location.href = "/"
+        
 
     });  
 
